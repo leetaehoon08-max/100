@@ -1,4 +1,4 @@
-const CACHE_NAME = 'help-call-1303-v3';
+const CACHE_NAME = 'help-call-1303-v4';
 const APP_FILES = [
   './',
   './index.html',

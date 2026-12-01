@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#DFAA3E" />
+  <meta name="theme-color" content="#000000" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="국방헬프콜 1303" />
   <link rel="manifest" href="./app.webmanifest" />
@@ -12,8 +12,8 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; height: 100%; background: #222; }
-    body { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; }
-    .screen { width: min(100vw, 430px, calc(100dvh / 2.0216)); aspect-ratio: 1206 / 2436; height: auto; position: relative; }
+    body { display: flex; justify-content: center; align-items: stretch; min-height: 100dvh; overflow: hidden; }
+    .screen { width: min(100vw, 430px); height: 100dvh; flex: none; position: relative; }
     .screen img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
     .crest-trigger { position: absolute; left: 38%; top: 0; width: 24%; height: 9%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 3; }
     .crest-trigger:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 8px; }
@@ -43,9 +43,9 @@
     .version { position: absolute; left: 0; right: 0; bottom: 2.2%; height: 3.6%; display: flex; align-items: center; justify-content: center; gap: .28em; background: #151515; color: #aaa; font: 400 clamp(9px, 2vw, 13px)/1 Arial, sans-serif; z-index: 1; }
     .version-label { color: #aaa; }
     .version-number { color: #fff; }
-    @media (min-width: 600px) {
+    @media (min-width: 600px), (orientation: landscape) {
       body { align-items: center; }
-      .screen { width: min(100vw, 430px, calc(100dvh / 2.0216)); }
+      .screen { width: min(100vw, 430px, calc(100dvh / 2.0216)); aspect-ratio: 1206 / 2436; height: auto; }
     }
   </style>
 </head>
