@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "국방헬프콜 1303",
+  "short_name": "1303",
+  "description": "국방헬프콜 1303 모바일 화면",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#222222",
+  "theme_color": "#DFAA3E",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
