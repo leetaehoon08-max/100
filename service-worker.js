@@ -3,9 +3,8 @@ const APP_FILES = [
   './',
   './index.html',
   './app.webmanifest',
-  './service-worker.js',
-  './icon-192.png',
-  './icon-512.png'
+  './assets/app-icon.svg',
+  './assets/screen-icons-adjusted-final.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -22,16 +21,5 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(event.request);
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(event.request, response.clone());
-      }
-      return response;
-    } catch (_) {
-      return (await caches.match(event.request)) || (event.request.mode === 'navigate' ? caches.match('./index.html') : undefined);
-    }
-  })());
+  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
 });
