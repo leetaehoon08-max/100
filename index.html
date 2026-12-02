@@ -17,7 +17,10 @@
     .screen img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
     .crest-trigger { position: absolute; left: 38%; top: 0; width: 24%; height: 9%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 3; }
     .crest-trigger:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 8px; }
-    .date-value { position: absolute; left: 38.2%; color: #fff; font: 700 clamp(16px, 5.4vw, 24px)/1.2 "Malgun Gothic", Arial, sans-serif; white-space: nowrap; z-index: 1; }
+    .date-value { position: absolute; left: 38.2%; color: #fff; font: 700 clamp(16px, 5.4vw, 24px)/1.2 "Malgun Gothic", Arial, sans-serif; white-space: nowrap; z-index: 2; }
+    .label-colon-cover { position: absolute; left: 37.6%; width: 1.6%; height: 1.9%; background: #DFAA3E; z-index: 1; pointer-events: none; }
+    .install-label-colon-cover { top: 10.0%; }
+    .block-label-colon-cover { top: 14.0%; }
     .label-colon { margin-right: .16em; }
     .date-clock { display: inline; }
     .date-clock .clock-colon { position: static; }
@@ -61,6 +64,8 @@
 <body>
   <main class="screen" aria-label="국방헬프콜 1303 모바일 화면">
     <img src="assets/screen-icons-adjusted-final.png" alt="국방헬프콜 1303 화면. 상단 가운데 문양과 우측 종 아이콘, 설치·차단 일시와 고객지원센터, 경과 시간, 버전이 표시되어 있습니다." />
+    <div class="label-colon-cover install-label-colon-cover" aria-hidden="true"></div>
+    <div class="label-colon-cover block-label-colon-cover" aria-hidden="true"></div>
     <button class="crest-trigger" type="button" aria-label="상단 로고를 눌러 차단일시를 현재 시각으로 갱신" title="누르면 차단일시가 현재 시각으로 바뀝니다"></button>
     <div class="date-value install-date"><span class="label-colon">:</span><span>26.04.12</span> <span class="date-clock"><span>12</span><span class="clock-colon">:</span><span>53</span></span></div>
     <div class="block-date-cover" aria-hidden="true"></div>
