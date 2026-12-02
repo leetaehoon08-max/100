@@ -17,8 +17,8 @@
     .screen img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
     .crest-trigger { position: absolute; left: 38%; top: 0; width: 24%; height: 9%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 3; }
     .crest-trigger:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 8px; }
-    .date-value { position: absolute; left: 40.5%; color: #fff; font: 700 clamp(16px, 5.4vw, 24px)/1.2 "Malgun Gothic", Arial, sans-serif; white-space: nowrap; z-index: 1; }
-    .date-value::before { content: ":"; position: absolute; left: -.53em; top: -8px; padding: 0 .04em; background: #DFAA3E; color: #fff; line-height: 1.2; z-index: 2; }
+    .date-value { position: absolute; left: 38.2%; color: #fff; font: 700 clamp(16px, 5.4vw, 24px)/1.2 "Malgun Gothic", Arial, sans-serif; white-space: nowrap; z-index: 1; }
+    .label-colon { margin-right: .16em; }
     .date-clock { display: inline; }
     .date-clock .clock-colon { position: static; }
     .install-date { top: calc(8.8% + 4px); }
@@ -62,9 +62,9 @@
   <main class="screen" aria-label="국방헬프콜 1303 모바일 화면">
     <img src="assets/screen-icons-adjusted-final.png" alt="국방헬프콜 1303 화면. 상단 가운데 문양과 우측 종 아이콘, 설치·차단 일시와 고객지원센터, 경과 시간, 버전이 표시되어 있습니다." />
     <button class="crest-trigger" type="button" aria-label="상단 로고를 눌러 차단일시를 현재 시각으로 갱신" title="누르면 차단일시가 현재 시각으로 바뀝니다"></button>
-    <div class="date-value install-date"><span>26.04.12</span> <span class="date-clock"><span>12</span><span class="clock-colon">:</span><span>53</span></span></div>
+    <div class="date-value install-date"><span class="label-colon">:</span><span>26.04.12</span> <span class="date-clock"><span>12</span><span class="clock-colon">:</span><span>53</span></span></div>
     <div class="block-date-cover" aria-hidden="true"></div>
-    <div class="date-value block-date"><span>26.12.04</span> <span class="date-clock"><span>20</span><span class="clock-colon">:</span><span>22</span></span></div>
+    <div class="date-value block-date"><span class="label-colon">:</span><span>26.12.04</span> <span class="date-clock"><span>20</span><span class="clock-colon">:</span><span>22</span></span></div>
     <div class="support-cover" aria-hidden="true"></div>
     <div class="support-details"><strong>고객지원센터</strong><strong>02) 6424 - 5282 ~ 5284</strong><span>09~21시(평일)/09~18시(휴일)</span></div>
     <div class="timer-cover" aria-hidden="true"></div>
@@ -103,7 +103,7 @@
     const renderDateTime = (element, value) => {
       const match = value.match(/^(\d{2}\.\d{2}\.\d{2})\s+(\d{2}):(\d{2})$/);
       if (!match) { element.textContent = value; return; }
-      element.innerHTML = `<span>${match[1]}</span> <span class="date-clock"><span>${match[2]}</span><span class="clock-colon">:</span><span>${match[3]}</span></span>`;
+      element.innerHTML = `<span class="label-colon">:</span><span>${match[1]}</span> <span class="date-clock"><span>${match[2]}</span><span class="clock-colon">:</span><span>${match[3]}</span></span>`;
     };
     const updateTimer = () => {
       const elapsed = Math.floor((Date.now() - timerStartedAt) / 1000);
@@ -168,6 +168,7 @@
   </script>
 </body>
 </html>
+
 
 
 
