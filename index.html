@@ -11,13 +11,15 @@
   <title>국방헬프콜 1303</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; width: 100%; height: 100%; background: #222; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #000; }
     body { display: flex; justify-content: center; align-items: stretch; min-height: 100dvh; overflow: hidden; }
     .screen { width: min(100vw, 430px); height: 100dvh; flex: none; position: relative; }
     .screen img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
     .crest-trigger { position: absolute; left: 38%; top: 0; width: 24%; height: 9%; padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 3; }
     .crest-trigger:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 8px; }
     .date-value { position: absolute; left: 40.5%; color: #fff; font: 700 clamp(16px, 5.4vw, 24px)/1.2 "Malgun Gothic", Arial, sans-serif; white-space: nowrap; z-index: 1; }
+    .date-clock { position: relative; top: 2px; display: inline-flex; align-items: baseline; }
+    .date-clock .clock-colon { position: relative; top: -3px; }
     .install-date { top: 8.8%; }
     .block-date-cover { position: absolute; left: 39.6%; top: 12.8%; width: 44.8%; height: 3.4%; background: #DFAA3E; z-index: 1; }
     .block-date { top: 12.9%; }
@@ -26,7 +28,7 @@
     .support-details strong, .support-details span { display: block; }
     .support-details span { font-weight: 400; font-size: .85em; }
     .timer-cover { position: absolute; left: 21.8%; top: 42.4%; width: 56.4%; height: 27.8%; border-radius: 50%; background: #222; z-index: 1; }
-    .spinner { position: absolute; left: 22.3%; top: 42.8%; width: 55.4%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; z-index: 2; }
+    .spinner { position: absolute; left: 50%; top: 56.5%; width: 55.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index: 2; }
     .spinner-segment { position: absolute; left: 50%; top: 50%; width: 10%; height: 8%; margin: -4% 0 0 -5%; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: #444; }
     .timer-value { position: absolute; top: 60.2%; left: 0; right: 0; color: #eee; text-align: center; font: 400 clamp(15px, 4vw, 18px)/1.15 "Malgun Gothic", Arial, sans-serif; z-index: 3; }
     .timer-value .time-colon { margin: 0 .24em; }
@@ -37,7 +39,7 @@
     .prohibition-symbol svg { display: block; width: 100%; height: auto; }
     .timer-value { top: 60.2%; z-index: 5; }
     .hide-controls { position: absolute; left: 0; right: 0; top: 74.7%; height: 16.7%; background: #222; z-index: 1; }
-    .screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: #222; }
+    .screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: #000; }
     .footer-pill { position: absolute; left: 0; right: 0; bottom: 7.2%; width: 100%; height: 4.5%; border-radius: 18% / 100%; background: #444444; z-index: 1; }
     .footer-pill-label { position: absolute; left: 0; right: 0; bottom: 7.2%; height: 4.5%; display: flex; align-items: center; justify-content: center; color: #fff; font: 600 clamp(11px, 3.4vw, 15px)/1 "Malgun Gothic", Arial, sans-serif; z-index: 2; }
     .version { position: absolute; left: 0; right: 0; bottom: 2.2%; height: 3.6%; display: flex; align-items: center; justify-content: center; gap: .28em; background: #151515; color: #aaa; font: 400 clamp(9px, 2vw, 13px)/1 Arial, sans-serif; z-index: 1; }
@@ -51,7 +53,7 @@
       body { width: 100vw; height: 100dvh; min-height: 100dvh; align-items: stretch; }
       .screen { width: 100vw; max-width: none; height: 100dvh; aspect-ratio: auto; }
       .screen img { width: 100%; height: 100%; object-fit: fill; }
-      .spinner { top: 56.5%; transform: translateY(-50%); }
+
     }
   </style>
 </head>
@@ -59,9 +61,9 @@
   <main class="screen" aria-label="국방헬프콜 1303 모바일 화면">
     <img src="assets/screen-icons-adjusted-final.png" alt="국방헬프콜 1303 화면. 상단 가운데 문양과 우측 종 아이콘, 설치·차단 일시와 고객지원센터, 경과 시간, 버전이 표시되어 있습니다." />
     <button class="crest-trigger" type="button" aria-label="상단 로고를 눌러 차단일시를 현재 시각으로 갱신" title="누르면 차단일시가 현재 시각으로 바뀝니다"></button>
-    <div class="date-value install-date">26.04.12 12:53</div>
+    <div class="date-value install-date"><span>26.04.12</span> <span class="date-clock"><span>12</span><span class="clock-colon">:</span><span>53</span></span></div>
     <div class="block-date-cover" aria-hidden="true"></div>
-    <div class="date-value block-date">26.12.04 20:22</div>
+    <div class="date-value block-date"><span>26.12.04</span> <span class="date-clock"><span>20</span><span class="clock-colon">:</span><span>22</span></span></div>
     <div class="support-cover" aria-hidden="true"></div>
     <div class="support-details"><strong>고객지원센터</strong><strong>02) 6424 - 5282 ~ 5284</strong><span>09~21시(평일)/09~18시(휴일)</span></div>
     <div class="timer-cover" aria-hidden="true"></div>
@@ -97,6 +99,11 @@
     let timerStartedAt = null;
     let timerInterval = null;
     const savedActivationKey = 'helpCall1303.activation';
+    const renderDateTime = (element, value) => {
+      const match = value.match(/^(\d{2}\.\d{2}\.\d{2})\s+(\d{2}):(\d{2})$/);
+      if (!match) { element.textContent = value; return; }
+      element.innerHTML = `<span>${match[1]}</span> <span class="date-clock"><span>${match[2]}</span><span class="clock-colon">:</span><span>${match[3]}</span></span>`;
+    };
     const updateTimer = () => {
       const elapsed = Math.floor((Date.now() - timerStartedAt) / 1000);
       const days = Math.floor(elapsed / 86400);
@@ -109,7 +116,7 @@
       const savedActivation = JSON.parse(window.localStorage.getItem(savedActivationKey));
       if (savedActivation && Number.isFinite(savedActivation.startedAt) && typeof savedActivation.blockDate === 'string') {
         timerStartedAt = savedActivation.startedAt;
-        blockDate.textContent = savedActivation.blockDate;
+        renderDateTime(blockDate, savedActivation.blockDate);
         updateTimer();
         timerInterval = window.setInterval(updateTimer, 1000);
       }
@@ -125,7 +132,7 @@
       }).formatToParts(new Date(clickedAt));
       const part = (type) => parts.find((item) => item.type === type).value;
       const clickedBlockDate = `${part('year')}.${part('month')}.${part('day')} ${part('hour')}:${part('minute')}`;
-      blockDate.textContent = clickedBlockDate;
+      renderDateTime(blockDate, clickedBlockDate);
       timerStartedAt = clickedAt;
       updateTimer();
       window.clearInterval(timerInterval);
